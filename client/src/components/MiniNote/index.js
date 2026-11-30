@@ -46,49 +46,28 @@ const MiniNote = ({ note, handleClick, index, selectedIndex, initialNoteValue, s
     return (
         <Grid size={4} sx={{ display: ((searchText !== '' && showNote === true) || (searchText === '')) ? 'auto' : 'none' }}>
             <Card sx={{ m: 2, display: 'flex', justifyContent: 'flex-start', alignItems: 'flex-start', bgcolor: 'purple', overflow: 'hidden', }}>
-                <ListItemButton sx={{ p: 0, m: 0 }} autoFocus={selectedIndex === index ? true : false}>
-                    <CardActionArea
-                        onClick={() => handleClick()}
-                        data-active={selectedIndex === index ? '' : undefined}
-                        sx={{
-                            height: '100%',
-                            display: 'flex', justifyContent: 'flex-start', flexDirection: 'column', alignItems: 'flex-start', overflow: 'hidden',
-                            '&[data-active]': {
-                                backgroundColor: 'white',
-                                '&:hover': {
-                                    backgroundColor: 'action.selectedHover',
-                                },
-                            },
-                        }}
-                    >
-                        <CardContent sx={{ bgcolor: 'red', m: 1, overflow: 'hidden', height: 200, }}>
-                            <Typography noWrap variant='subtitle2' gutterBottom sx={{ color: 'text.secondary', maxWidth: 150 }}>
-                                {note.title}
-                            </Typography>
-                            <Typography variant='subtitle2' sx={{ color: 'text.secondary', mb: 1.5, }}>
-                                {(date)}
-                            </Typography>
-                            <Slate editor={editor} initialValue={initialNoteValue}>
-                                <Editable readOnly />
-                            </Slate>
+                <ListItemButton sx={{
+                    p: 0, m: 0, '&[data-active]': {
+                        backgroundColor: 'white',
+                        '&:hover': {
+                            backgroundColor: 'action.selectedHover',
+                        },
+                    },
+                }} autoFocus={selectedIndex === index ? true : false} onClick={() => handleClick()}
+                    data-active={selectedIndex === index ? '' : undefined}
 
-                            {/* <Typography gutterBottom sx={{ color: 'text.secondary', fontSize: 14 }}>
-                        {note.title}
-                    </Typography>
-                    <Typography variant="h5" component="div">
-                        {note.id}
-                    </Typography>
-                    <Typography sx={{ color: 'text.secondary', mb: 1.5 }}>adjective</Typography>
-                    <Typography variant="body2">
-                        well meaning and kindly.
-                        <br />
-                        {'"a benevolent smile"'}
-                    </Typography> */}
-                        </CardContent>
-                    </CardActionArea>
-                    {/* <CardActions>
-                <Button size="small">Learn More</Button>
-            </CardActions> */}
+                >
+                    <CardContent sx={{ bgcolor: 'red', m: 1, overflow: 'hidden', height: 200, display: 'flex', flexDirection: 'column', width: '100%' }}>
+                        <Typography noWrap variant='subtitle2' gutterBottom sx={{ color: 'text.secondary', maxWidth: 150 }}>
+                            {note.title}
+                        </Typography>
+                        <Typography variant='subtitle2' sx={{ color: 'text.secondary', mb: 1.5, }}>
+                            {(date)}
+                        </Typography>
+                        <Slate editor={editor} initialValue={initialNoteValue}>
+                            <Editable readOnly />
+                        </Slate>
+                    </CardContent>
                 </ListItemButton>
             </Card>
         </Grid>

@@ -42,7 +42,7 @@ public class NoteServiceImplementation implements NoteServiceInterface {
     // }
 
      @Override
-    public ResponseDTO getAllUserNotes(Long userId, Pageable page) { // Need to test different paging options
+    public ResponseDTO getAllUserNotes(Long userId, Pageable page) {
         ResponseDTO response = new ResponseDTO();
         try {
             User user = userRepository.findById(userId).orElseThrow(() -> new Exception());

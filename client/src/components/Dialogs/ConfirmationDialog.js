@@ -1,6 +1,6 @@
 import React from 'react';
 
-import { Dialog, DialogTitle, DialogContent, DialogContentText, DialogActions, Button } from '@mui/material';
+import { Dialog, DialogTitle, DialogContent, DialogContentText, DialogActions, Button, Typography } from '@mui/material';
 
 
 
@@ -11,7 +11,7 @@ function ConfirmationDialog({ title, body, confirm, closeText, submitText, onClo
             onClose={onClose}
         >
             <DialogTitle>
-                {title}
+                <Typography variant='subtitle1'>{title}</Typography>
             </DialogTitle>
             <DialogContent>
                 <DialogContentText >

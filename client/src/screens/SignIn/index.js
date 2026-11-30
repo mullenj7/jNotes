@@ -1,12 +1,11 @@
 import React, { useEffect, useContext, useState } from 'react'
 import { useNavigate } from 'react-router-dom';
-import { Box, Dialog, Button, Divider, FormLabel, FormControl,FormControlLabel, Link, TextField, Stack, Typography, DialogTitle, DialogContent } from '@mui/material';
-import Checkbox from '@mui/material/Checkbox';
-import CssBaseline from '@mui/material/CssBaseline';
+import { Box, Dialog, Button, Divider, FormLabel, FormControl, Link, TextField, Stack, Typography, DialogContent } from '@mui/material';
 import MuiCard from '@mui/material/Card';
 import { styled } from '@mui/material/styles';
-
+import CssBaseline from '@mui/material/CssBaseline';
 import { UserContext } from '../../context/UserContext';
+import AppTheme from '../../utils/theme/AppTheme'
 
 const Card = styled(MuiCard)(({ theme }) => ({
     display: 'flex',
@@ -106,7 +105,6 @@ export default function SignIn(props) {
 
     return (
         <Box sx={{ display: 'flex', flexGrow: 1, justifyContent: 'center', }}>
-            {/* <CssBaseline enableColorScheme /> */}
             <SignInContainer direction="column" sx={{ justifyContent: 'space-between', width: '100%' }}>
                 {/* <ColorModeSelect sx={{ position: 'fixed', top: '1rem', right: '1rem' }} /> */}
                 <Card variant="outlined">
@@ -193,7 +191,7 @@ export default function SignIn(props) {
                 </Card>
             </SignInContainer>
             <Dialog open={credentialPopup} onClose={() => { setCredentialPopup(false) }}>
-                      <DialogContent>Invalid Credentials</DialogContent>
+                <DialogContent>Invalid Credentials</DialogContent>
             </Dialog>
         </Box>
     );

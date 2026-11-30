@@ -218,14 +218,14 @@ const Note = ({ handleSave, selectedNote, setSelectedNote, initialNoteValue, set
                     <TextField variant='filled' size='small' hiddenLabel placeholder='Title' value={title} onChange={(event) => { setTitle(event.target.value); if (!enableSave) { setEnableSave(true) } }} sx={{ p: 0, m: 0 }} />
                     <Box>
                         <Tooltip title={'Favourite'}>
-                            <IconButton onClick={() => { setFavourite(!favourite); if (!enableSave) { setEnableSave(true) } }} sx={{ color: 'gold' }}>
-                                {favourite ? <GradeIcon /> : <StarBorderIcon />}
+                            <IconButton onClick={() => { setFavourite(!favourite); if (!enableSave) { setEnableSave(true) } }} sx={{ color: 'gold', }}>
+                                {favourite ? <GradeIcon fontSize='medium'/> : <StarBorderIcon  fontSize='medium' />}
                             </IconButton>
                         </Tooltip>
                         {!isNewNote &&
                             <Tooltip title={'Delete Note'}>
-                                <IconButton onClick={() => { setDeleteNoteDialogOpen(true) }}>
-                                    <DeleteIcon color='error' />
+                                <IconButton onClick={() => { setDeleteNoteDialogOpen(true) }} sx={{mx:1}}>
+                                    <DeleteIcon fontSize='medium' color='error' />
                                 </IconButton>
                             </Tooltip>
                         }
@@ -270,7 +270,7 @@ const Note = ({ handleSave, selectedNote, setSelectedNote, initialNoteValue, set
                 </Slate>
             </Box>
             <Box sx={{ display: 'flex', justifyContent: 'flex-end', alignItems: 'flex-end', bgcolor: 'purple' }}>
-                <Button variant='contained' disabled={!enableSave} onClick={() => { handleSave(editor, title, favourite) }}>save</Button>
+                <Button variant='contained' disabled={!enableSave} color='secondary' onClick={() => { handleSave(editor, title, favourite) }}>save</Button>
             </Box>
         </>
     )

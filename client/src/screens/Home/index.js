@@ -19,7 +19,7 @@ const Home = () => {
     const [newNoteState, setNewNoteState] = useState({})
     const [deleteNoteDialogOpen, setDeleteNoteDialogOpen] = useState(false)
     const [fullscreenSearchText, setFullScreenSearchText] = useState('')
-
+    const [maxNotesDialogOpen, setMaxNotesDialogOpen] = useState(false)
     const [enableSave, setEnableSave] = useState(false)
     const [leaveNoteDialogOpen, setLeaveNoteDialogOpen] = useState(false)
     const [leaveNewNoteDialogOpen, setLeaveNewNoteDialogOpen] = useState(false)
@@ -62,7 +62,10 @@ const Home = () => {
 
     const handleClickAddNote = () => {
         //setSelectedNote({})
-        setNewNoteDialogOpen(true)
+        if (userNotes.length>=50){
+            setMaxNotesDialogOpen(true);
+        }
+        else setNewNoteDialogOpen(true)
     }
 
     const handleCloseDialog = () => {
@@ -146,7 +149,10 @@ const Home = () => {
             <ConfirmationDialog title={'Unsaved Changes'} body={'Are you sure you want to leave without saving?'} closeText={'Cancel'} submitText={'Yes'} onSubmit={() => { setNewNoteState({}); setLeaveNewNoteDialogOpen(false); setNewNoteDialogOpen(false) }} dialogOpen={leaveNewNoteDialogOpen} onClose={() => { setLeaveNewNoteDialogOpen(false) }} />
             <ConfirmationDialog title={'Unsaved Changes'} body={'Are you sure you want to leave without saving?'} closeText={'Cancel'} submitText={'Yes'} onSubmit={() => { setNoteIndex(nextNoteIndex); setLeaveNoteDialogOpen(false) }} dialogOpen={leaveNoteDialogOpen} onClose={() => { setLeaveNoteDialogOpen(false) }} />
             <ConfirmationDialog title={'Delete Note'} body={'Are you sure you want to delete this note?'} closeText={'Cancel'} submitText={'Delete'} onSubmit={() => { handleDeleteNote() }} dialogOpen={deleteNoteDialogOpen} onClose={() => { setDeleteNoteDialogOpen(false) }} />
+            <ConfirmationDialog title={'Note Limit'} body={'You have reached the maximum note limit. Delete some notes to make room.'} submitText={'Okay'} onSubmit={() => { setMaxNotesDialogOpen(false) }} dialogOpen={maxNotesDialogOpen} onClose={() => { setMaxNotesDialogOpen(false) }} />
+
         </>
+
     )
 }
 
