@@ -1,7 +1,7 @@
 import React, { useState, useContext } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { alpha, styled } from '@mui/material/styles';
-import { Box, AppBar, Toolbar, Button, IconButton, Typography, Menu, SvgIcon } from '@mui/material';
+import { alpha, styled, useTheme } from '@mui/material/styles';
+import { Box, AppBar, Toolbar, Button, IconButton, Typography, Menu, SvgIcon, ButtonBase } from '@mui/material';
 
 
 import Container from '@mui/material/Container';
@@ -31,6 +31,8 @@ const StyledToolbar = styled(Toolbar)(({ theme }) => ({
 }));
 
 export default function AppAppBar({ userDetails, handleUserSignOut }) {
+
+    const theme = useTheme();
 
     const navigate = useNavigate();
     const [anchorEl, setAnchorEl] = useState(null);
@@ -94,35 +96,21 @@ export default function AppAppBar({ userDetails, handleUserSignOut }) {
             //enableColorOnDark
             sx={{
                 boxShadow: 0,
-                bgcolor: 'transparent',
+                backgroundColor: 'transparent',
                 backgroundImage: 'none',
                 mt: 'calc(var(--template-frame-height, 0px) + 8px)',
             }}
         >
             <Container maxWidth="xl" sx={{}}>
-                <StyledToolbar variant="dense" >
+                <StyledToolbar variant="dense" sx={{ backgroundColor: theme.palette.background.paper }} >
                     <Box sx={{ flexGrow: 1, display: 'flex', alignItems: 'center', px: 0 }}>
-                        <Sitemark />
-                        {/* <Box sx={{ display: { xs: 'none', md: 'flex' } }}>
-                            <Button variant="text" color="info" size="small">
-                                Features
-                            </Button>
-                            <Button variant="text" color="info" size="small">
-                                Testimonials
-                            </Button>
-                            <Button variant="text" color="info" size="small">
-                                Highlights
-                            </Button>
-                            <Button variant="text" color="info" size="small">
-                                Pricing
-                            </Button>
-                            <Button variant="text" color="info" size="small" sx={{ minWidth: 0 }}>
-                                FAQ
-                            </Button>
-                            <Button variant="text" color="info" size="small" sx={{ minWidth: 0 }}>
-                                Blog
-                            </Button>
-                        </Box> */}
+                        <ButtonBase onClick={() => { navigate('/home') }} >
+                            {/* <Sitemark /> */}
+                            <Typography variant='h3' sx={{ color: theme.palette.text.primary }}>J</Typography>
+                            <Typography variant='h3' sx={{ color: theme.palette.primary.main }}>N</Typography>
+                            <Typography variant='h3' sx={{ color: theme.palette.text.primary }}>otes</Typography>
+
+                        </ButtonBase>
                     </Box>
                     <Box
                         sx={{

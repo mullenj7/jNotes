@@ -85,7 +85,8 @@ function UsersProvider(props) {
         try {
             setLoading(true)
             const response = await getUserNotes();
-            setUserNotes((response));
+            //setUserNotes((response));
+            setUserNotes([])
             setLoading(false)
 
         } catch (error) {

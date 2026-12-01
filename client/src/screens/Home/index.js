@@ -1,17 +1,19 @@
 import React, { useEffect, useContext, useState } from 'react'
-import { Box, IconButton, TextField, Dialog, Drawer, DrawerHeader, Button } from '@mui/material'
+import { Box, IconButton, TextField, Dialog, Drawer, Tooltip, Button } from '@mui/material'
 import { styled, useTheme } from '@mui/material/styles';
 import ChevronLeftIcon from '@mui/icons-material/ChevronLeft';
 import ChevronRightIcon from '@mui/icons-material/ChevronRight';
 import AddIcon from '@mui/icons-material/Add';
 import FullscreenRoundedIcon from '@mui/icons-material/FullscreenRounded';
-import Note from '../../components/Note'
+import Note from '../../components/Notes/Note'
 import NoteList from '../../components/Lists/NoteList'
 import { UserContext } from '../../context/UserContext'
 import ConfirmationDialog from '../../components/Dialogs/ConfirmationDialog';
 import FullscreenNotePage from '../../components/Dialogs/FullscreenNotePage';
+import { MaximizeTwoTone } from '@mui/icons-material';
 
 const Home = () => {
+    const theme = useTheme();
 
     const { checkUserDetails, userDetails, getAllNotes, userNotes, saveNote, updateNoteDetails, deleteUserNote } = useContext(UserContext);
     const [noteIndex, setNoteIndex] = useState(0);
@@ -26,9 +28,9 @@ const Home = () => {
     const [nextNoteIndex, setNextNoteIndex] = useState(0)
     const [drawerOpen, setDrawerOpen] = useState(true)
     const [fullScreenNotesDialogOpen, setFullScreenNotesDialogOpen] = useState(false)
-
     const [newNoteDialogOpen, setNewNoteDialogOpen] = useState(false)
     const initialNoteValue = [{ "type": "paragraph", "children": [{ "text": "" }] }]
+    const MAX_NOTES = 50;
 
 
     const handleSaveNote = async (editorNote, title, favourite) => {
@@ -62,7 +64,7 @@ const Home = () => {
 
     const handleClickAddNote = () => {
         //setSelectedNote({})
-        if (userNotes.length>=50){
+        if (userNotes.length >= MAX_NOTES) {
             setMaxNotesDialogOpen(true);
         }
         else setNewNoteDialogOpen(true)
@@ -96,22 +98,21 @@ const Home = () => {
     }, [userDetails])
 
 
-
-
-
     return (
         <>
-            <Box sx={{ display: 'flex', flexGrow: 1, justifyContent: 'flex-start', flexDirection: 'row', bgcolor: 'red', py: { lg: 1, xl: 5 }, height: '70vh', filter: newNoteDialogOpen ? 'blur(2px)' : 'none', }}>
-                <Box sx={{ bgcolor: 'blue', width: drawerOpen ? '20%' : '5%', display: 'flex', flexDirection: 'column', }}>
-                    <Box sx={{ display: 'flex', justifyContent: 'center', bgcolor: 'white', }}>
+            <Box sx={{ display: 'flex', flexGrow: 1, justifyContent: 'flex-start', flexDirection: 'row', py: { lg: 1, xl: 5 }, height: '70vh', filter: newNoteDialogOpen || fullScreenNotesDialogOpen ? 'blur(2px)' : 'none', }}>
+                <Box sx={{ bgcolor: theme.palette.background.paper, width: drawerOpen ? '20%' : '5%', display: 'flex', flexDirection: 'column', mr: drawerOpen ? 1 : 0 }}>
+                    <Box sx={{ display: 'flex', justifyContent: 'center', backgroundColor: theme.palette.background.default }}>
                         {drawerOpen ?
                             <>
                                 <Button variant='outlined' fullWidth onClick={() => { setFullScreenNotesDialogOpen(true); }}>Browse Notes</Button>
-                                <IconButton onClick={() => { handleClickAddNote(); }}>
-                                    <AddIcon fontSize="small" sx={{ color: 'blue', border: 2, borderRadius: '15%' }} />
-                                </IconButton>
+                                <Tooltip title={'Add Note'}>
+                                    <IconButton onClick={() => { handleClickAddNote(); }}>
+                                        <AddIcon fontSize="small" sx={{ border: 2, borderRadius: '15%' }} />
+                                    </IconButton>
+                                </Tooltip>
                                 <IconButton onClick={() => { setDrawerOpen(!drawerOpen); }}>
-                                    <ChevronLeftIcon fontSize="small" sx={{ color: 'blue', }} />
+                                    <ChevronLeftIcon fontSize="small" sx={{}} />
                                 </IconButton>
                             </>
                             :
@@ -132,7 +133,7 @@ const Home = () => {
                     {/* </Collapse> */}
 
                 </Box>
-                <Box sx={{ bgcolor: 'green', width: drawerOpen ? '80%' : '95%', display: 'flex', flexDirection: 'column' }}>
+                <Box sx={{ width: drawerOpen ? '80%' : '95%', display: 'flex', flexDirection: 'column', backgroundColor: theme.palette.background.paper }}>
                     {!newNoteDialogOpen &&
                         <Note handleSave={handleSaveNote} selectedNote={selectedNote} setSelectedNote={setSelectedNote} initialNoteValue={initialNoteValue} setDeleteNoteDialogOpen={setDeleteNoteDialogOpen} enableSave={enableSave} setEnableSave={setEnableSave} />}
                 </Box>

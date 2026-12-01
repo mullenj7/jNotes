@@ -1,5 +1,6 @@
 import React, { useEffect, useState, useMemo, useCallback } from 'react'
-import { Box, Card, CardContent, Typography, CardActions, Button, CardActionArea, Grid, ListItemButton } from '@mui/material'
+import { Box, Card, CardContent, Typography, CardHeader, Button, CardActionArea, Grid, ListItemButton } from '@mui/material'
+import { useTheme } from '@mui/material/styles';
 import { Slate, withReact, Editable } from "slate-react"
 import { withHistory } from 'slate-history'
 import { Editor, Node, Transforms, createEditor, select } from 'slate'
@@ -7,6 +8,8 @@ import { Editor, Node, Transforms, createEditor, select } from 'slate'
 
 
 const MiniNote = ({ note, handleClick, index, selectedIndex, initialNoteValue, searchText = '', isFullscreen = false }) => {
+
+    const theme = useTheme();
 
     const editor = useMemo(() => withHistory(withReact(createEditor())), [])
     const [showNote, setShowNote] = useState(true)
@@ -44,8 +47,8 @@ const MiniNote = ({ note, handleClick, index, selectedIndex, initialNoteValue, s
 
 
     return (
-        <Grid size={4} sx={{ display: ((searchText !== '' && showNote === true) || (searchText === '')) ? 'auto' : 'none' }}>
-            <Card sx={{ m: 2, display: 'flex', justifyContent: 'flex-start', alignItems: 'flex-start', bgcolor: 'purple', overflow: 'hidden', }}>
+        <Grid size={4} sx={{ display: ((searchText !== '' && showNote === true) || (searchText === '')) ? 'auto' : 'none', }}>
+            <Card sx={{ m: 1, display: 'flex', justifyContent: 'flex-start', alignItems: 'flex-start', bgcolor: theme.palette.primary.main, overflow: 'hidden', p: 0, boxShadow: 1 }}>
                 <ListItemButton sx={{
                     p: 0, m: 0, '&[data-active]': {
                         backgroundColor: 'white',
@@ -57,15 +60,16 @@ const MiniNote = ({ note, handleClick, index, selectedIndex, initialNoteValue, s
                     data-active={selectedIndex === index ? '' : undefined}
 
                 >
-                    <CardContent sx={{ bgcolor: 'red', m: 1, overflow: 'hidden', height: 200, display: 'flex', flexDirection: 'column', width: '100%' }}>
-                        <Typography noWrap variant='subtitle2' gutterBottom sx={{ color: 'text.secondary', maxWidth: 150 }}>
+                    <CardContent sx={{ bgcolor: 'transparent', m: 1, p: 0, overflow: 'hidden', height: 200, display: 'flex', flexDirection: 'column', width: '100%', justifyContent: 'flex-start' }}>
+                        <Typography variant='subtitle2' gutterBottom sx={{ color: 'text.secondary', }}>
                             {note.title}
                         </Typography>
                         <Typography variant='subtitle2' sx={{ color: 'text.secondary', mb: 1.5, }}>
                             {(date)}
                         </Typography>
                         <Slate editor={editor} initialValue={initialNoteValue}>
-                            <Editable readOnly />
+                            <Editable readOnly style={{ outline: 'none', padding: 0, margin: 0 }}
+                            />
                         </Slate>
                     </CardContent>
                 </ListItemButton>

@@ -1,6 +1,6 @@
 import React, { useEffect, useContext, useState } from 'react'
 import { Box, List, ListItemButton, ListItemText, Stack } from '@mui/material'
-import MiniNote from '../../MiniNote'
+import MiniNote from '../../Notes/MiniNote'
 
 const NoteList = ({ notes, setNoteIndex, noteIndex, enableSave, setLeaveNoteDialogOpen, setNextNoteIndex, initialNoteValue, searchText }) => {
 
@@ -16,16 +16,8 @@ const NoteList = ({ notes, setNoteIndex, noteIndex, enableSave, setLeaveNoteDial
 
 
     return (
-        // <Box style={{ overflow: 'auto' }}>
-        //     {
-        //         notes && notes.length > 0 &&
-        //         notes.map((n, i) => {
-        //             return <MiniNote note={n} handleClick={() => { console.log('clicked'); setNoteIndex(i) }} />
-        //         })
-        //     }
-        // </Box>
-        <Box style={{ overflow: 'auto',}}>
-            <List sx={{}}>
+        <Box style={{ overflow: 'auto', m: 0, p: 0 }}>
+            <List sx={{ m: 0, p: 0 }}>
                 {
                     notes && notes.length > 0 &&
                     notes.sort((a, b) => new Date(b.LastUpdated) - new Date(a.LastUpdated)).map((n, i) => {

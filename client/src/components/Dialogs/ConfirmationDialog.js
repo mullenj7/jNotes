@@ -10,8 +10,8 @@ function ConfirmationDialog({ title, body, confirm, closeText, submitText, onClo
             open={dialogOpen}
             onClose={onClose}
         >
-            <DialogTitle>
-                <Typography variant='subtitle1'>{title}</Typography>
+            <DialogTitle variant='subtitle1'>
+                {title}
             </DialogTitle>
             <DialogContent>
                 <DialogContentText >

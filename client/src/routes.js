@@ -10,7 +10,6 @@ const routes = [
     { path: '/login', name: 'Login', component: Login },
     { path: '/signup', name: 'SignUp', component: Login },
     { path: '/error', name: 'Error', component: Error }
-
 ]
 
 export default routes;

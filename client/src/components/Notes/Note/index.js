@@ -4,6 +4,7 @@ import { Editor, Node, Transforms, createEditor, select } from 'slate'
 import { withHistory } from 'slate-history'
 import { Editable, Slate, useSlate, withReact } from 'slate-react'
 import { NoteButton, Toolbar } from '../NoteUtils'
+import { useTheme } from '@mui/material/styles';
 import FormatBoldIcon from '@mui/icons-material/FormatBold';
 import FormatItalicSharpIcon from '@mui/icons-material/FormatItalicSharp';
 import FormatUnderlinedIcon from '@mui/icons-material/FormatUnderlined';
@@ -30,6 +31,8 @@ const LIST_TYPES = ['numbered-list', 'bulleted-list']
 const TEXT_ALIGN_TYPES = ['left', 'center', 'right', 'justify']
 const Note = ({ handleSave, selectedNote, setSelectedNote, initialNoteValue, setDeleteNoteDialogOpen, isNewNote = false, enableSave, setEnableSave }) => {
 
+    const theme = useTheme();
+
     const renderElement = useCallback(props => <Element {...props} />, [])
     const [title, setTitle] = useState(selectedNote && selectedNote.title ? selectedNote.title : '')
     const renderLeaf = useCallback(props => <Leaf {...props} />, [])
@@ -43,12 +46,11 @@ const Note = ({ handleSave, selectedNote, setSelectedNote, initialNoteValue, set
             setNoteContent(content)
             editor.children = content
             setTitle(selectedNote.title)
+            if (selectedNote.favourite) {
+                setFavourite(selectedNote.favourite)
+            } else setFavourite(false)
             editor.onChange()
         }
-        if (selectedNote.favourite) {
-            setFavourite(selectedNote)
-        }
-        else setFavourite(false)
         setEnableSave(false)
     }, [selectedNote])
 
@@ -213,18 +215,18 @@ const Note = ({ handleSave, selectedNote, setSelectedNote, initialNoteValue, set
 
     return (
         <>
-            <Box sx={{ display: 'flex', flexDirection: 'column', bgcolor: 'pink', flexGrow: 1, overflow: 'auto', p: 0, m: 0, width: '100%' }}>
-                <Box sx={{ display: 'flex', justifyContent: 'space-between', }}>
-                    <TextField variant='filled' size='small' hiddenLabel placeholder='Title' value={title} onChange={(event) => { setTitle(event.target.value); if (!enableSave) { setEnableSave(true) } }} sx={{ p: 0, m: 0 }} />
+            <Box sx={{ display: 'flex', flexDirection: 'column', bgcolor: theme.palette.background.paper, flexGrow: 1, overflow: 'auto', p: 0, m: 0, width: '100%' }}>
+                <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems:'flex-end'}}>
+                    <TextField slotProps={{ htmlInput: { maxLength: 30 } }} variant='filled' size='small' color='secondary' hiddenLabel placeholder='Title' value={title} onChange={(event) => { setTitle(event.target.value); if (!enableSave) { setEnableSave(true) } }} sx={{ p: 0, m: 0 }} />
                     <Box>
                         <Tooltip title={'Favourite'}>
                             <IconButton onClick={() => { setFavourite(!favourite); if (!enableSave) { setEnableSave(true) } }} sx={{ color: 'gold', }}>
-                                {favourite ? <GradeIcon fontSize='medium'/> : <StarBorderIcon  fontSize='medium' />}
+                                {favourite ? <GradeIcon fontSize='medium' /> : <StarBorderIcon fontSize='medium' />}
                             </IconButton>
                         </Tooltip>
                         {!isNewNote &&
                             <Tooltip title={'Delete Note'}>
-                                <IconButton onClick={() => { setDeleteNoteDialogOpen(true) }} sx={{mx:1}}>
+                                <IconButton onClick={() => { setDeleteNoteDialogOpen(true) }} sx={{ mx: 1 }}>
                                     <DeleteIcon fontSize='medium' color='error' />
                                 </IconButton>
                             </Tooltip>
@@ -269,8 +271,8 @@ const Note = ({ handleSave, selectedNote, setSelectedNote, initialNoteValue, set
 
                 </Slate>
             </Box>
-            <Box sx={{ display: 'flex', justifyContent: 'flex-end', alignItems: 'flex-end', bgcolor: 'purple' }}>
-                <Button variant='contained' disabled={!enableSave} color='secondary' onClick={() => { handleSave(editor, title, favourite) }}>save</Button>
+            <Box sx={{ display: 'flex', justifyContent: 'flex-end', alignItems: 'flex-end',  }}>
+                <Button variant='outlined' disabled={!enableSave} onClick={() => { handleSave(editor, title, favourite) }}>save</Button>
             </Box>
         </>
     )

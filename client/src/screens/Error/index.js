@@ -1,13 +1,15 @@
 import React, {  } from 'react'
-import { Box } from '@mui/material'
+import { Box,Typography } from '@mui/material'
 
 
 const Error = () => {
 
     
     return (
-        <Box sx={{ display: 'flex', flexGrow: 1, justifyContent: 'center', alignItems: 'center' }}>
+        <Box sx={{ display: 'flex', flexGrow: 1, justifyContent: 'center', alignItems: 'center',  }}>
+            <Typography variant='h5'>
            Error occured
+           </Typography>
         </Box>
     )
 }
