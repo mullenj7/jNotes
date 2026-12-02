@@ -373,6 +373,7 @@ export const inputsCustomizations = {
           color: gray[500],
         },
       },
+      inputProps: { spellCheck: 'false' }
     },
   },
   MuiOutlinedInput: {

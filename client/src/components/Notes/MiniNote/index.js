@@ -1,5 +1,5 @@
 import React, { useEffect, useState, useMemo, useCallback } from 'react'
-import { Box, Card, CardContent, Typography, CardHeader, Button, CardActionArea, Grid, ListItemButton } from '@mui/material'
+import { Box, Card, CardContent, Typography, CardHeader, Button, Divider, Grid, ListItemButton } from '@mui/material'
 import { useTheme } from '@mui/material/styles';
 import { Slate, withReact, Editable } from "slate-react"
 import { withHistory } from 'slate-history'
@@ -19,6 +19,7 @@ const MiniNote = ({ note, handleClick, index, selectedIndex, initialNoteValue, s
         month: "long",
         day: "numeric",
     };
+
 
     useEffect(() => {
         if (note.content) {
@@ -64,11 +65,19 @@ const MiniNote = ({ note, handleClick, index, selectedIndex, initialNoteValue, s
                         <Typography variant='subtitle2' gutterBottom sx={{ color: 'text.secondary', }}>
                             {note.title}
                         </Typography>
-                        <Typography variant='subtitle2' sx={{ color: 'text.secondary', mb: 1.5, }}>
+                        <Typography variant='subtitle2' sx={{ color: 'text.secondary', mb: 1.5, fontWeight: 600, }}>
                             {(date)}
                         </Typography>
+                        {/* <Divider  sx={{width:'80%'}}></Divider> */}
                         <Slate editor={editor} initialValue={initialNoteValue}>
-                            <Editable readOnly style={{ outline: 'none', padding: 0, margin: 0 }}
+                            <Editable readOnly autoFocus={false} renderText={({ attributes, children, text }) => {
+                                return (
+                                    <span {...attributes} className="custom-text">
+                                        <Typography variant='body2'>{children}</Typography>
+                                    </span>
+                                )
+                            }}
+                                style={{ outline: 'none', padding: 0, margin: 0, }}
                             />
                         </Slate>
                     </CardContent>

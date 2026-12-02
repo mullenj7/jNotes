@@ -5,6 +5,7 @@ import {
     Typography, MenuItem, Menu, Divider, Link, Button
 
 } from '@mui/material';
+import { useTheme } from '@mui/material/styles'
 import CircularProgress from '@mui/material/CircularProgress';
 import { useNavigate } from 'react-router-dom';
 import PersonIcon from '@mui/icons-material/Person';
@@ -16,7 +17,7 @@ import { UserContext } from '../../context/UserContext';
 
 
 function AppComponent({ children, signOut, user, }) {
-
+    const theme = useTheme()
 
 
     return (
@@ -48,6 +49,19 @@ function AppComponent({ children, signOut, user, }) {
 
         <BrowserRouter>
             <AppLayoutComponent children={children} />
+            <Box sx={{ bgcolor: theme.palette.background.paper, display: 'flex', justifyContent: 'flex-start', alignItems: 'flex-end', mt:2 }}>
+                {/* <Typography variant='subtitle2' sx={{ color: theme.palette.text.gray }}>
+                 
+                </Typography> */}
+                <Box sx={{p:10}}>
+                    <Typography variant='subtitle2' sx={{ color: theme.palette.text.secondary }}>
+                        {`Contact: `}
+                    </Typography>
+                    <Typography variant='subtitle2' sx={{ color: theme.palette.text.gray }}>
+                        {` jasonmullen189@gmail.com`}
+                    </Typography>
+                </Box>
+            </Box>
         </BrowserRouter>
     );
 }
@@ -56,7 +70,7 @@ function AppLayoutComponent({ children }) {
 
     const { userSignedIn, userDetails, setUserSignedIn, loading } = useContext(UserContext)
     const navigate = useNavigate();
-
+    const theme = useTheme()
 
 
     const handleSignOut = () => {
@@ -81,78 +95,9 @@ function AppLayoutComponent({ children }) {
                 </Box>
             }
         </Container>
+
     </Box>
 }
 
-// function AppLayout({ children, signOut, user }) {
-//     const navigate = useNavigate();
-//     const [anchorEl, setAnchorEl] = useState(null);
-//     const dropdownOpen = Boolean(anchorEl);
-
-
-//     const handleSignIn = () => {
-
-//     }
-//     const handleSignOut = () => {
-
-//     }
-
-//     return (
-//         <Box sx={{ minHeight: '100vh', display: 'flex', flexDirection: 'column', }}>
-//             <AppBar position='static' elevation={0} sx={{ py: 1, }}>
-//                 <Toolbar sx={{ display: 'flex', justifyContent: 'space-between' }}>
-//                     <Box>
-//                         <ButtonBase sx={{ ml: 5 }} onClick={() => { navigate('/home') }}>
-//                             <Typography variant="h3" color='primary' sx={{ color: 'white', typography: { lg: 'h3', xl: 'h3' } }} >
-//                                 JNotes
-//                             </Typography>
-//                         </ButtonBase>
-//                     </Box>
-//                     <Button onClick={() => { navigate('/login') }} sx={{ bgcolor: 'red' }}>login</Button>
-//                     <IconButton
-//                         onClick={(event) => setAnchorEl(event.currentTarget)}
-//                     >
-//                         <PersonIcon sx={{ color: 'white' }} />
-//                     </IconButton>
-//                     <Menu
-//                         id="client-settings"
-//                         anchorEl={anchorEl}
-//                         transformOrigin={{ horizontal: 'right', vertical: 'top' }}
-//                         anchorOrigin={{ horizontal: 'right', vertical: 'bottom' }}
-//                         keepMounted
-//                         sx={{ p: 0, m: 0 }}
-//                         open={dropdownOpen}
-//                         onClose={() => setAnchorEl(false)}
-//                     >
-//                         {user && user.signInDetails && user.signInDetails.loginId &&
-//                             <>
-//                                 <Typography align="left" sx={{ p: 2 }}>{user.signInDetails.loginId}</Typography>
-//                                 <Divider variant="middle" />
-//                                 <MenuItem
-//                                     onClick={() => {
-//                                         navigate('/decks', { replace: true }); setAnchorEl(false);
-//                                     }}>
-//                                     <Typography align="left" color='primary'>
-//                                         My Decks
-//                                     </Typography>
-
-//                                 </MenuItem>
-//                             </>
-//                         }
-//                         <MenuItem
-//                             onClick={user ? handleSignOut : handleSignIn}>
-//                             <Typography align="left" color='primary'>
-//                                 {user ? 'Log Out' : 'Log In'}
-//                             </Typography>
-//                         </MenuItem>
-//                     </Menu>
-//                 </Toolbar>
-//             </AppBar>
-//             <Box sx={{ flexGrow: 1, height: '100%', display: 'flex', flexDirection: 'column', bgcolor: 'white' }}>
-//                 {children}
-//             </Box>
-//         </Box >
-//     )
-// }
 
 export default AppComponent;

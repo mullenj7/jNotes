@@ -12,11 +12,12 @@ export const brand = {
   500: 'hsl(210, 98%, 42%)',
   600: 'hsl(210, 98%, 55%)',
   700: 'hsl(210, 100%, 35%)',
-  800: 'hsl(210, 100%, 16%)',
+  800: 'hsl(0, 0%, 12%)',
   900: 'hsl(0, 0%, 46%)',
 };
 
 export const gray = {
+  20: 'hsl(0, 0%, 98%)',
   50: 'hsl(220, 35%, 97%)',
   100: 'hsl(220, 30%, 94%)',
   200: 'hsl(220, 20%, 88%)',
@@ -111,6 +112,8 @@ export const colorSchemes = {
       background: {
         default: 'hsl(0, 0%, 99%)',
         paper: gray[50],
+        dark: brand[800],
+        light: gray[20]
       },
       text: {
         primary: gray[700],
@@ -218,12 +221,12 @@ export const typography = {
     fontWeight: 800,
   },
   body1: { // main style
-    fontSize: defaultTheme.typography.pxToRem(12),
+    fontSize: defaultTheme.typography.pxToRem(14),
     fontWeight: 400,
 
   },
   body2: {
-    fontSize: defaultTheme.typography.pxToRem(14),
+    fontSize: defaultTheme.typography.pxToRem(12),
     fontWeight: 400,
   },
   caption: {

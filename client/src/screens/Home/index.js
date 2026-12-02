@@ -15,9 +15,12 @@ import { MaximizeTwoTone } from '@mui/icons-material';
 const Home = () => {
     const theme = useTheme();
 
-    const { checkUserDetails, userDetails, getAllNotes, userNotes, saveNote, updateNoteDetails, deleteUserNote } = useContext(UserContext);
+    const { checkUserDetails, userDetails, getAllNotes, userNotes, saveNote, updateNoteDetails, deleteUserNote, userSignedIn } = useContext(UserContext);
+    const initialNoteValue = [{ "type": "paragraph", "children": [{ "text": "" }] }]
+    const intialNote = { content: JSON.stringify(initialNoteValue) }
+    const MAX_NOTES = 50;
     const [noteIndex, setNoteIndex] = useState(0);
-    const [selectedNote, setSelectedNote] = useState([])
+    const [selectedNote, setSelectedNote] = useState(intialNote)
     const [newNoteState, setNewNoteState] = useState({})
     const [deleteNoteDialogOpen, setDeleteNoteDialogOpen] = useState(false)
     const [fullscreenSearchText, setFullScreenSearchText] = useState('')
@@ -29,11 +32,21 @@ const Home = () => {
     const [drawerOpen, setDrawerOpen] = useState(true)
     const [fullScreenNotesDialogOpen, setFullScreenNotesDialogOpen] = useState(false)
     const [newNoteDialogOpen, setNewNoteDialogOpen] = useState(false)
-    const initialNoteValue = [{ "type": "paragraph", "children": [{ "text": "" }] }]
-    const MAX_NOTES = 50;
+    const [userNotSignedInDialogOpen, setUserNotSignedInDialogOpen] = useState(false)
 
 
     const handleSaveNote = async (editorNote, title, favourite) => {
+        if (!userSignedIn) {
+            setUserNotSignedInDialogOpen(true)
+            return
+        }
+        if (selectedNote && selectedNote.id) {
+            handleUpdateNote(editorNote, title, favourite)
+        }
+        else handleCreateNote(editorNote, title, favourite)
+    }
+
+    const handleUpdateNote = async (editorNote, title, favourite) => {
         const body = {
             title: title,
             content: JSON.stringify(editorNote.children),
@@ -58,8 +71,12 @@ const Home = () => {
 
     const handleDeleteNote = async () => {
         await deleteUserNote(selectedNote.id)
-        await getAllNotes();
+        const notes = await getAllNotes();
         setDeleteNoteDialogOpen(false)
+        if (notes.length > 1 && noteIndex > 1) {
+            setNoteIndex(noteIndex - 1)
+        }
+        else setNoteIndex(0)
     }
 
     const handleClickAddNote = () => {
@@ -79,7 +96,6 @@ const Home = () => {
     }
 
     useEffect(() => {
-        //console.log('getting user details')
         checkUserDetails();
     }, [])
 
@@ -89,6 +105,7 @@ const Home = () => {
             //console.log(userNotes[0])
             setSelectedNote((userNotes[noteIndex]))
         }
+        else setSelectedNote(intialNote)
     }, [noteIndex, userNotes])
 
     useEffect(() => {
@@ -106,19 +123,24 @@ const Home = () => {
                         {drawerOpen ?
                             <>
                                 <Button variant='outlined' fullWidth onClick={() => { setFullScreenNotesDialogOpen(true); }}>Browse Notes</Button>
-                                <Tooltip title={'Add Note'}>
+                                {userNotes.length > 0 && <Tooltip title={'Add Note'}>
                                     <IconButton onClick={() => { handleClickAddNote(); }}>
                                         <AddIcon fontSize="small" sx={{ border: 2, borderRadius: '15%' }} />
                                     </IconButton>
                                 </Tooltip>
-                                <IconButton onClick={() => { setDrawerOpen(!drawerOpen); }}>
-                                    <ChevronLeftIcon fontSize="small" sx={{}} />
-                                </IconButton>
+                                }
+                                <Tooltip title={'Hide Notes'}>
+                                    <IconButton onClick={() => { setDrawerOpen(!drawerOpen); }}>
+                                        <ChevronLeftIcon fontSize="small" sx={{}} />
+                                    </IconButton>
+                                </Tooltip>
                             </>
                             :
-                            <IconButton onClick={() => { setDrawerOpen(!drawerOpen) }}>
-                                <ChevronRightIcon fontSize="small" sx={{ color: 'blue', p: 0, m: 0, }} />
-                            </IconButton>}
+                            <Tooltip title={'Show Notes'}>
+                                <IconButton onClick={() => { setDrawerOpen(!drawerOpen) }}>
+                                    <ChevronRightIcon fontSize="small" sx={{ p: 0, m: 0, }} />
+                                </IconButton>
+                            </Tooltip>}
                     </Box>
                     {/* <Collapse orientation='horizontal' in={drawerOpen} > */}
                     {drawerOpen &&
@@ -135,22 +157,29 @@ const Home = () => {
                 </Box>
                 <Box sx={{ width: drawerOpen ? '80%' : '95%', display: 'flex', flexDirection: 'column', backgroundColor: theme.palette.background.paper }}>
                     {!newNoteDialogOpen &&
-                        <Note handleSave={handleSaveNote} selectedNote={selectedNote} setSelectedNote={setSelectedNote} initialNoteValue={initialNoteValue} setDeleteNoteDialogOpen={setDeleteNoteDialogOpen} enableSave={enableSave} setEnableSave={setEnableSave} />}
+                        <Note handleSave={handleSaveNote} userNotes={userNotes} selectedNote={selectedNote} setSelectedNote={setSelectedNote} initialNoteValue={initialNoteValue} setDeleteNoteDialogOpen={setDeleteNoteDialogOpen} enableSave={enableSave} setEnableSave={setEnableSave} />}
                 </Box>
             </Box>
             <Dialog open={newNoteDialogOpen} onClose={() => { handleCloseDialog() }} fullWidth maxWidth='md' sx={{}}>
                 <Box sx={{ display: 'flex', flexDirection: 'column', flexGrow: 1, height: '70vh', justifyContent: 'flex-start' }}>
-                    <Note handleSave={handleCreateNote} selectedNote={newNoteState} setSelectedNote={setNewNoteState} initialNoteValue={initialNoteValue} isNewNote={true} enableSave={enableSave} setEnableSave={setEnableSave} />
+                    <Note handleSave={handleCreateNote} selectedNote={newNoteState} setSelectedNote={setNewNoteState} initialNoteValue={initialNoteValue} isNewNote={true} enableSave={enableSave}
+                        setEnableSave={setEnableSave} />
                 </Box>
             </Dialog>
             <Dialog open={fullScreenNotesDialogOpen} onClose={() => { setFullScreenSearchText(''); setFullScreenNotesDialogOpen(false) }} fullWidth maxWidth='lg' sx={{}}>
                 <FullscreenNotePage notes={userNotes} setNoteIndex={setNoteIndex} noteIndex={noteIndex} enableSave={enableSave} setNextNoteIndex={setNextNoteIndex}
                     initialNoteValue={initialNoteValue} searchText={fullscreenSearchText} setSearchText={setFullScreenSearchText} setFullScreenNotesDialogOpen={setFullScreenNotesDialogOpen} />
             </Dialog>
-            <ConfirmationDialog title={'Unsaved Changes'} body={'Are you sure you want to leave without saving?'} closeText={'Cancel'} submitText={'Yes'} onSubmit={() => { setNewNoteState({}); setLeaveNewNoteDialogOpen(false); setNewNoteDialogOpen(false) }} dialogOpen={leaveNewNoteDialogOpen} onClose={() => { setLeaveNewNoteDialogOpen(false) }} />
-            <ConfirmationDialog title={'Unsaved Changes'} body={'Are you sure you want to leave without saving?'} closeText={'Cancel'} submitText={'Yes'} onSubmit={() => { setNoteIndex(nextNoteIndex); setLeaveNoteDialogOpen(false) }} dialogOpen={leaveNoteDialogOpen} onClose={() => { setLeaveNoteDialogOpen(false) }} />
-            <ConfirmationDialog title={'Delete Note'} body={'Are you sure you want to delete this note?'} closeText={'Cancel'} submitText={'Delete'} onSubmit={() => { handleDeleteNote() }} dialogOpen={deleteNoteDialogOpen} onClose={() => { setDeleteNoteDialogOpen(false) }} />
-            <ConfirmationDialog title={'Note Limit'} body={'You have reached the maximum note limit. Delete some notes to make room.'} submitText={'Okay'} onSubmit={() => { setMaxNotesDialogOpen(false) }} dialogOpen={maxNotesDialogOpen} onClose={() => { setMaxNotesDialogOpen(false) }} />
+            <ConfirmationDialog title={'Unsaved Changes'} body={'Are you sure you want to leave without saving?'} closeText={'Cancel'} submitText={'Yes'}
+                onSubmit={() => { setNewNoteState({}); setLeaveNewNoteDialogOpen(false); setNewNoteDialogOpen(false) }} dialogOpen={leaveNewNoteDialogOpen} onClose={() => { setLeaveNewNoteDialogOpen(false) }} />
+            <ConfirmationDialog title={'Unsaved Changes'} body={'Are you sure you want to leave without saving?'} closeText={'Cancel'} submitText={'Yes'}
+                onSubmit={() => { setNoteIndex(nextNoteIndex); setLeaveNoteDialogOpen(false) }} dialogOpen={leaveNoteDialogOpen} onClose={() => { setLeaveNoteDialogOpen(false) }} />
+            <ConfirmationDialog title={'Delete Note'} body={'Are you sure you want to delete this note?'} closeText={'Cancel'} submitText={'Delete'}
+                onSubmit={() => { handleDeleteNote() }} dialogOpen={deleteNoteDialogOpen} onClose={() => { setDeleteNoteDialogOpen(false) }} />
+            <ConfirmationDialog title={'Note Limit'} body={'You have reached the maximum note limit. Delete some notes to make room.'} submitText={'Okay'}
+                onSubmit={() => { setMaxNotesDialogOpen(false) }} dialogOpen={maxNotesDialogOpen} onClose={() => { setMaxNotesDialogOpen(false) }} />
+            <ConfirmationDialog title={'Sign In Required'} body={'You must be signed in to save notes'} submitText={'Okay'} onSubmit={() => { setUserNotSignedInDialogOpen(false) }}
+                dialogOpen={userNotSignedInDialogOpen} onClose={() => { setUserNotSignedInDialogOpen(false) }} />
 
         </>
 

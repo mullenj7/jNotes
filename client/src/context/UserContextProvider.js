@@ -17,7 +17,7 @@ function UsersProvider(props) {
         if (userSignedIn === true) {
             await fetchUserDetails();
         }
-        else { setUserDetails({}); }
+        else { setUserDetails({}); setUserNotes([]) }
         setLoading(false);
     };
 
@@ -85,8 +85,9 @@ function UsersProvider(props) {
         try {
             setLoading(true)
             const response = await getUserNotes();
-            //setUserNotes((response));
-            setUserNotes([])
+            setUserNotes((response));
+            return response
+            //setUserNotes([])
             setLoading(false)
 
         } catch (error) {

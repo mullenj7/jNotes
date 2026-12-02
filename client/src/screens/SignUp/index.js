@@ -121,7 +121,7 @@ export default function SignUp(props) {
 
     return (
         <Box sx={{ display: 'flex', flexGrow: 1, justifyContent: 'center', }}>
-            <SignUpContainer direction="column" sx={{ justifyContent: 'space-between', width:'100%', }}>
+            <SignUpContainer direction="column" sx={{ justifyContent: 'space-between', width: '100%', }}>
                 <Card variant="outlined">
                     <Typography
                         component="h1"
@@ -144,8 +144,8 @@ export default function SignUp(props) {
                                 required
                                 fullWidth
                                 id="name"
-                                placeholder="Jon Snow"
-                                                                variant="outlined"
+                                placeholder="First Name"
+                                variant="outlined"
 
                                 error={nameError}
                                 helperText={nameErrorMessage}

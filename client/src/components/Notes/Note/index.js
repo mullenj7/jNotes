@@ -29,7 +29,7 @@ const HOTKEYS = {
 }
 const LIST_TYPES = ['numbered-list', 'bulleted-list']
 const TEXT_ALIGN_TYPES = ['left', 'center', 'right', 'justify']
-const Note = ({ handleSave, selectedNote, setSelectedNote, initialNoteValue, setDeleteNoteDialogOpen, isNewNote = false, enableSave, setEnableSave }) => {
+const Note = ({ handleSave, selectedNote, setSelectedNote, initialNoteValue, setDeleteNoteDialogOpen, isNewNote = false, enableSave, setEnableSave, userNotes }) => {
 
     const theme = useTheme();
 
@@ -39,16 +39,19 @@ const Note = ({ handleSave, selectedNote, setSelectedNote, initialNoteValue, set
     const [noteContent, setNoteContent] = useState(initialNoteValue)
     const [favourite, setFavourite] = useState(selectedNote && selectedNote.favourite ? selectedNote.favourite : false)
     const editor = useMemo(() => withHistory(withReact(createEditor())), [])
+    editor.onDOMError = error => {
+        console.log('hello')
+    }
 
     useEffect(() => {
+        editor.deselect() // needed to prevent DOM errors
         if (selectedNote && selectedNote.content) {
             const content = JSON.parse(selectedNote.content)
             setNoteContent(content)
             editor.children = content
-            setTitle(selectedNote.title)
-            if (selectedNote.favourite) {
-                setFavourite(selectedNote.favourite)
-            } else setFavourite(false)
+            setTitle(selectedNote.title ? selectedNote.title : '')
+            setFavourite(selectedNote.favourite ? selectedNote.favourite : false)
+
             editor.onChange()
         }
         setEnableSave(false)
@@ -174,6 +177,7 @@ const Note = ({ handleSave, selectedNote, setSelectedNote, initialNoteValue, set
         return <span {...attributes}>{children}</span>
     }
     const BlockButton = ({ format, icon }) => {
+
         const editor = useSlate()
         return (
             <NoteButton
@@ -215,18 +219,19 @@ const Note = ({ handleSave, selectedNote, setSelectedNote, initialNoteValue, set
 
     return (
         <>
-            <Box sx={{ display: 'flex', flexDirection: 'column', bgcolor: theme.palette.background.paper, flexGrow: 1, overflow: 'auto', p: 0, m: 0, width: '100%' }}>
-                <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems:'flex-end'}}>
-                    <TextField slotProps={{ htmlInput: { maxLength: 30 } }} variant='filled' size='small' color='secondary' hiddenLabel placeholder='Title' value={title} onChange={(event) => { setTitle(event.target.value); if (!enableSave) { setEnableSave(true) } }} sx={{ p: 0, m: 0 }} />
+            <Box sx={{ display: 'flex', flexDirection: 'column', bgcolor: theme.palette.background.paper, flexGrow: 1, overflow: 'auto', p: 0, m: 0, width: '100%', }}>
+                <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end' }}>
+                    <TextField slotProps={{ htmlInput: { maxLength: 40 } }} variant='filled' size='small' color='secondary' hiddenLabel placeholder='Title'
+                        value={title} onChange={(event) => { setTitle(event.target.value); if (!enableSave) { setEnableSave(true) } }} sx={{ p: 0, m: 0,typography:theme.typography.h3 }} />
                     <Box>
                         <Tooltip title={'Favourite'}>
-                            <IconButton onClick={() => { setFavourite(!favourite); if (!enableSave) { setEnableSave(true) } }} sx={{ color: 'gold', }}>
+                            <IconButton onClick={() => { setFavourite(!favourite); if (!enableSave) { setEnableSave(true) } }} sx={{ color: 'gold', mr: 1 }}>
                                 {favourite ? <GradeIcon fontSize='medium' /> : <StarBorderIcon fontSize='medium' />}
                             </IconButton>
                         </Tooltip>
-                        {!isNewNote &&
-                            <Tooltip title={'Delete Note'}>
-                                <IconButton onClick={() => { setDeleteNoteDialogOpen(true) }} sx={{ mx: 1 }}>
+                        {(!isNewNote && userNotes.length >= 1) &&
+                            <Tooltip title={'Delete'}>
+                                <IconButton onClick={() => { setDeleteNoteDialogOpen(true) }} sx={{ mr: 1 }}>
                                     <DeleteIcon fontSize='medium' color='error' />
                                 </IconButton>
                             </Tooltip>
@@ -252,10 +257,10 @@ const Note = ({ handleSave, selectedNote, setSelectedNote, initialNoteValue, set
                     <Editable
                         renderElement={renderElement}
                         renderLeaf={renderLeaf}
-                        placeholder=""
-                        //spellCheck
-                        //autoFocus
-                        style={{ backgroundColor: 'orange', flexGrow: 1, overflow: 'auto', outline: 'none', margin: 12 }}
+                        placeholder="Start Typing..."
+                        spellCheck={false}
+                        autoFocus={false}
+                        style={{ backgroundColor: theme.palette.background.default, flexGrow: 1, overflow: 'auto', outline: 'none', margin: 12, }}
                         onKeyDown={event => {
                             if (!enableSave) {
                                 setEnableSave(true)
@@ -271,8 +276,8 @@ const Note = ({ handleSave, selectedNote, setSelectedNote, initialNoteValue, set
 
                 </Slate>
             </Box>
-            <Box sx={{ display: 'flex', justifyContent: 'flex-end', alignItems: 'flex-end',  }}>
-                <Button variant='outlined' disabled={!enableSave} onClick={() => { handleSave(editor, title, favourite) }}>save</Button>
+            <Box sx={{ display: 'flex', justifyContent: 'flex-end', alignItems: 'flex-end', }}>
+                <Button variant='outlined' disabled={!enableSave} onClick={() => { handleSave(editor, title, favourite) }}>Save</Button>
             </Box>
         </>
     )

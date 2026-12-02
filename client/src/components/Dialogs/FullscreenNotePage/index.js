@@ -1,5 +1,6 @@
 import React, { useEffect, useState, } from 'react'
-import { Box, Card, CardContent, Typography, Menu, MenuItem, Button, TextField, Grid, Divider, IconButton, Tooltip } from '@mui/material'
+import { Box, Card, TextField, Grid, Divider, IconButton, Tooltip, InputAdornment, ButtonBase } from '@mui/material'
+import CloseIcon from '@mui/icons-material/Close';
 import { useTheme } from '@mui/material/styles';
 import StarBorderIcon from '@mui/icons-material/StarBorder';
 import GradeIcon from '@mui/icons-material/Grade';
@@ -8,6 +9,7 @@ import ArrowDownwardIcon from '@mui/icons-material/ArrowDownward';
 import FilterAltOutlinedIcon from '@mui/icons-material/FilterAltOutlined';
 import NoteList from '../../Lists/NoteList'
 import MiniNote from '../../Notes/MiniNote'
+import { gray, brand } from '../../../utils/theme/themePrimitives';
 
 
 const FullscreenNotePage = ({ notes, noteIndex, initialNoteValue, searchText, enableSave, setNoteIndex, setFullScreenNotesDialogOpen, setSearchText, }) => {
@@ -25,8 +27,24 @@ const FullscreenNotePage = ({ notes, noteIndex, initialNoteValue, searchText, en
     return (
         <Card sx={{ display: 'flex', flexDirection: 'column', justifyContent: 'flex-start', height: '95vh' }}>
             <Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'center', }}>
-                <Box sx={{ display: 'flex', justifyContent: 'center', alignItems: 'center', pt: 8, pb: 6, flexGrow: 1, width: '45%' }}>
-                    <TextField placeholder='Search...' size='small' fullWidth sx={{}} value={searchText} onChange={(event) => { setSearchText(event.target.value); }} slotProps={{ htmlInput: { maxLength: 30 } }} />
+                <Box sx={{ display: 'flex', justifyContent: 'center', alignItems: 'center', pt: 4, pb: 6, flexGrow: 1, width: '45%' }}>
+                    <TextField placeholder='Search...' size='small' fullWidth sx={{}} value={searchText} onChange={(event) => { setSearchText(event.target.value); }} slotProps={{
+                        htmlInput: { maxLength: 30 }, input: searchText ? {
+                            endAdornment: (
+                                <ButtonBase position="end" sx={{
+                                    p: '3px', m: 0, outline: 'none', border: 0, borderRadius: '50%',
+                                    '&:hover': {
+                                        backgroundColor: gray[100],
+                                    },
+                                    '&:active': {
+                                        backgroundColor: gray[200],
+                                    },
+                                }} onClick={() => { setSearchText('') }}>
+                                    <CloseIcon fontSize='small' sx={{ m: 0 }} />
+                                </ButtonBase>
+                            ),
+                        } : {},
+                    }} />
                     <Tooltip title={`Sort By: Date ${!sortBy ? 'Ascending' : 'Descending'}`}>
                         <IconButton onClick={() => setSortBy(!sortBy)} sx={{ ml: 2 }}>
                             {!sortBy ? <ArrowDownwardIcon /> : <ArrowUpwardIcon />}
@@ -46,8 +64,9 @@ const FullscreenNotePage = ({ notes, noteIndex, initialNoteValue, searchText, en
                     notes.filter((n) => { return !favouriteEnabled ? n : n.favourite })
                         .sort((a, b) => !sortBy ? new Date(b.LastUpdated) - new Date(a.LastUpdated) : new Date(a.LastUpdated) - new Date(b.LastUpdated))
                         .map((n, i) => {
+                            const index = !sortBy ? i : (notes.length - i) - 1
                             return (
-                                <MiniNote note={n} handleClick={() => { handleListItemClick(i) }} index={i} selectedIndex={noteIndex} key={`fs-note-list-item-${i}`}
+                                <MiniNote note={n} handleClick={() => { handleListItemClick(index) }} index={index} selectedIndex={noteIndex} key={`fs-note-list-item-${i}`}
                                     initialNoteValue={n.content ? JSON.parse(n.content) : initialNoteValue} searchText={searchText} />
                             )
                         })

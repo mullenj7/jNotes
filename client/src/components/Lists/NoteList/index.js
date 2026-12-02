@@ -1,5 +1,5 @@
 import React, { useEffect, useContext, useState } from 'react'
-import { Box, List, ListItemButton, ListItemText, Stack } from '@mui/material'
+import { Box, List, } from '@mui/material'
 import MiniNote from '../../Notes/MiniNote'
 
 const NoteList = ({ notes, setNoteIndex, noteIndex, enableSave, setLeaveNoteDialogOpen, setNextNoteIndex, initialNoteValue, searchText }) => {
