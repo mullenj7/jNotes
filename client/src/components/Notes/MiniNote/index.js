@@ -70,11 +70,9 @@ const MiniNote = ({ note, handleClick, index, selectedIndex, initialNoteValue, s
                         </Typography>
                         {/* <Divider  sx={{width:'80%'}}></Divider> */}
                         <Slate editor={editor} initialValue={initialNoteValue}>
-                            <Editable readOnly autoFocus={false} renderText={({ attributes, children, text }) => {
+                            <Editable readOnly disableDefaultStyles autoFocus={false} renderLeaf={({ attributes, children, text }) => {
                                 return (
-                                    <span {...attributes} className="custom-text">
-                                        <Typography variant='body2'>{children}</Typography>
-                                    </span>
+                                    <Typography {...attributes} variant='body2' style={{ display: 'inline' }}>{children}</Typography>
                                 )
                             }}
                                 style={{ outline: 'none', padding: 0, margin: 0, }}

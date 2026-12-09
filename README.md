@@ -9,3 +9,5 @@ TODO:
     - Add handling for sign up with existing address etc
     - customization - font, font size, note colours (sorting), 
     - improve note preview in sidebar + browser
+    - fix app icon in light mode browser
+    - implement checklist

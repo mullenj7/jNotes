@@ -40,7 +40,7 @@ const Note = ({ handleSave, selectedNote, setSelectedNote, initialNoteValue, set
     const [favourite, setFavourite] = useState(selectedNote && selectedNote.favourite ? selectedNote.favourite : false)
     const editor = useMemo(() => withHistory(withReact(createEditor())), [])
     editor.onDOMError = error => {
-        console.log('hello')
+        console.log(error)
     }
 
     useEffect(() => {
@@ -51,7 +51,6 @@ const Note = ({ handleSave, selectedNote, setSelectedNote, initialNoteValue, set
             editor.children = content
             setTitle(selectedNote.title ? selectedNote.title : '')
             setFavourite(selectedNote.favourite ? selectedNote.favourite : false)
-
             editor.onChange()
         }
         setEnableSave(false)
@@ -220,9 +219,9 @@ const Note = ({ handleSave, selectedNote, setSelectedNote, initialNoteValue, set
     return (
         <>
             <Box sx={{ display: 'flex', flexDirection: 'column', bgcolor: theme.palette.background.paper, flexGrow: 1, overflow: 'auto', p: 0, m: 0, width: '100%', }}>
-                <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end' }}>
+                <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', }}>
                     <TextField slotProps={{ htmlInput: { maxLength: 40 } }} variant='filled' size='small' color='secondary' hiddenLabel placeholder='Title'
-                        value={title} onChange={(event) => { setTitle(event.target.value); if (!enableSave) { setEnableSave(true) } }} sx={{ p: 0, m: 0,typography:theme.typography.h3 }} />
+                        value={title} onChange={(event) => { setTitle(event.target.value); if (!enableSave) { setEnableSave(true) } }} sx={{ p: 0, m: 0, typography: theme.typography.h3 }} />
                     <Box>
                         <Tooltip title={'Favourite'}>
                             <IconButton onClick={() => { setFavourite(!favourite); if (!enableSave) { setEnableSave(true) } }} sx={{ color: 'gold', mr: 1 }}>
@@ -254,26 +253,29 @@ const Note = ({ handleSave, selectedNote, setSelectedNote, initialNoteValue, set
                         <BlockButton format="right" icon={<FormatAlignRightIcon />} />
                         <BlockButton format="justify" icon={<FormatAlignJustifyIcon />} />
                     </Toolbar>
-                    <Editable
-                        renderElement={renderElement}
-                        renderLeaf={renderLeaf}
-                        placeholder="Start Typing..."
-                        spellCheck={false}
-                        autoFocus={false}
-                        style={{ backgroundColor: theme.palette.background.default, flexGrow: 1, overflow: 'auto', outline: 'none', margin: 12, }}
-                        onKeyDown={event => {
-                            if (!enableSave) {
-                                setEnableSave(true)
-                            }
-                            for (const hotkey in HOTKEYS) {
-                                if (isHotkey(hotkey, event)) {
-                                    event.preventDefault()
-                                    const mark = HOTKEYS[hotkey]
-                                    toggleMark(editor, mark)
+                    <Box sx={{
+                        display: 'flex', flexGrow: 1, border: '2px solid #eee', p:1,m:1, backgroundColor: theme.palette.background.default,
+                    }}>
+                        <Editable
+                            renderElement={renderElement}
+                            renderLeaf={renderLeaf}
+                            placeholder="Start Typing..."
+                            spellCheck={false}
+                            autoFocus={false}
+                            style={{ backgroundColor: theme.palette.background.default, flexGrow: 1, overflow: 'auto', outline: 'none', border: 2,  }}
+                            onKeyDown={event => {
+                                if (!enableSave) {
+                                    setEnableSave(true)
                                 }
-                            }
-                        }} />
-
+                                for (const hotkey in HOTKEYS) {
+                                    if (isHotkey(hotkey, event)) {
+                                        event.preventDefault()
+                                        const mark = HOTKEYS[hotkey]
+                                        toggleMark(editor, mark)
+                                    }
+                                }
+                            }} />
+                    </Box>
                 </Slate>
             </Box>
             <Box sx={{ display: 'flex', justifyContent: 'flex-end', alignItems: 'flex-end', }}>

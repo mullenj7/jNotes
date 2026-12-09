@@ -116,7 +116,7 @@ export const colorSchemes = {
         light: gray[20]
       },
       text: {
-        primary: gray[700],
+        primary: gray[600],
         secondary: gray[600],
         warning: orange[400],
       },
@@ -221,13 +221,15 @@ export const typography = {
     fontWeight: 800,
   },
   body1: { // main style
-    fontSize: defaultTheme.typography.pxToRem(14),
+    fontSize: defaultTheme.typography.pxToRem(13),
     fontWeight: 400,
+    color:gray[600]
 
   },
   body2: {
     fontSize: defaultTheme.typography.pxToRem(12),
     fontWeight: 400,
+    color:gray[600]
   },
   caption: {
     fontSize: defaultTheme.typography.pxToRem(10),

@@ -25,7 +25,7 @@ const FullscreenNotePage = ({ notes, noteIndex, initialNoteValue, searchText, en
 
 
     return (
-        <Card sx={{ display: 'flex', flexDirection: 'column', justifyContent: 'flex-start', height: '95vh' }}>
+        <Card sx={{ display: 'flex', flexDirection: 'column', justifyContent: 'flex-start', height: '95vh',}}>
             <Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'center', }}>
                 <Box sx={{ display: 'flex', justifyContent: 'center', alignItems: 'center', pt: 4, pb: 6, flexGrow: 1, width: '45%' }}>
                     <TextField placeholder='Search...' size='small' fullWidth sx={{}} value={searchText} onChange={(event) => { setSearchText(event.target.value); }} slotProps={{
@@ -61,9 +61,12 @@ const FullscreenNotePage = ({ notes, noteIndex, initialNoteValue, searchText, en
             <Grid container rowSpacing={2} columnSpacing={4} sx={{ my: 3, mx: 8, overflow: 'auto' }}>
                 {
                     notes && notes.length > 0 &&
-                    notes.filter((n) => { return !favouriteEnabled ? n : n.favourite })
-                        .sort((a, b) => !sortBy ? new Date(b.LastUpdated) - new Date(a.LastUpdated) : new Date(a.LastUpdated) - new Date(b.LastUpdated))
+                    //notes.filter((n) => { return !favouriteEnabled ? n : n.favourite })
+                        notes.sort((a, b) => !sortBy ? new Date(b.LastUpdated) - new Date(a.LastUpdated) : new Date(a.LastUpdated) - new Date(b.LastUpdated))
                         .map((n, i) => {
+                            if (favouriteEnabled && !n.favourite){
+                                return null
+                            }
                             const index = !sortBy ? i : (notes.length - i) - 1
                             return (
                                 <MiniNote note={n} handleClick={() => { handleListItemClick(index) }} index={index} selectedIndex={noteIndex} key={`fs-note-list-item-${i}`}

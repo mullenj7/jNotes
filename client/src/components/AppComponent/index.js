@@ -13,47 +13,21 @@ import BoltIcon from '@mui/icons-material/Bolt';
 
 import AppAppBar from '../AppBar';
 import { UserContext } from '../../context/UserContext';
-
+import ConfirmationDialog from '../Dialogs/ConfirmationDialog'
 
 
 function AppComponent({ children, signOut, user, }) {
     const theme = useTheme()
 
-
     return (
-        // <BrowserRouter>
-        //     <Box sx={{ minHeight: '100vh' }}>
-        //         <AppLayout
-        //             children={children}
-        //             signOut={signOut}
-        //             user={user}
-        //         >
-        //         </AppLayout>
-        //         {/* <Box sx={{ minHeight: 150, display: 'flex', justifyContent: 'space-evenly', alignItems: 'flex-end', pb: 4 }}>
-        //             <Typography variant='subtitle2'>
-        //                 Test
-        //             </Typography>
-        //             <Box sx={{}}>
-        //                 <Typography variant='subtitle2' sx={{ color: 'white' }}>
-        //                     {`Contact: `}
-        //                 </Typography>
-        //                 <Typography variant='subtitle2' >
-        //                     {` jasonmullen189@gmail.com`}
-        //                 </Typography>
-        //             </Box>
-
-        //         </Box> */}
-
-        //     </Box>
-        // </BrowserRouter>
 
         <BrowserRouter>
             <AppLayoutComponent children={children} />
-            <Box sx={{ bgcolor: theme.palette.background.paper, display: 'flex', justifyContent: 'flex-start', alignItems: 'flex-end', mt:2 }}>
+            <Box sx={{ bgcolor: theme.palette.background.paper, display: 'flex', justifyContent: 'flex-start', alignItems: 'flex-end', mt: 2 }}>
                 {/* <Typography variant='subtitle2' sx={{ color: theme.palette.text.gray }}>
                  
                 </Typography> */}
-                <Box sx={{p:10}}>
+                <Box sx={{ p: 10 }}>
                     <Typography variant='subtitle2' sx={{ color: theme.palette.text.secondary }}>
                         {`Contact: `}
                     </Typography>
@@ -69,6 +43,7 @@ function AppComponent({ children, signOut, user, }) {
 function AppLayoutComponent({ children }) {
 
     const { userSignedIn, userDetails, setUserSignedIn, loading } = useContext(UserContext)
+    const [logoutDialogOpen, setLogoutDialogOpen] = useState(false)
     const navigate = useNavigate();
     const theme = useTheme()
 
@@ -76,11 +51,12 @@ function AppLayoutComponent({ children }) {
     const handleSignOut = () => {
         localStorage.clear()
         setUserSignedIn(false)
+        setLogoutDialogOpen(false)
         navigate('/home', { replace: true });
     }
 
     return <Box sx={{ minHeight: '100vh', display: 'flex', flexDirection: 'column', }}>
-        <AppAppBar userDetails={userDetails} handleUserSignOut={handleSignOut} />
+        <AppAppBar userDetails={userDetails} setLogoutDialogOpen={setLogoutDialogOpen} />
         <Container
             maxWidth="xl"
             component="main"
@@ -95,7 +71,8 @@ function AppLayoutComponent({ children }) {
                 </Box>
             }
         </Container>
-
+        <ConfirmationDialog title={'Log Out'} body={'Are you sure you want to log out?'} submitText={'Yes'}
+            onSubmit={() => { handleSignOut() }} closeText={'Cancel'} dialogOpen={logoutDialogOpen} onClose={() => { setLogoutDialogOpen(false) }} />
     </Box>
 }
 

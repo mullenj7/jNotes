@@ -1,13 +1,12 @@
 import React, { useState, useContext } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { alpha, styled, useTheme } from '@mui/material/styles';
-import { Box, AppBar, Toolbar, Button, IconButton, Typography, Menu, SvgIcon, ButtonBase } from '@mui/material';
+import { Box, AppBar, Toolbar, Button, IconButton, Typography, Menu, Divider, ButtonBase,MenuItem } from '@mui/material';
 
 
 import Container from '@mui/material/Container';
 import PersonIcon from '@mui/icons-material/Person';
 
-import MenuItem from '@mui/material/MenuItem';
 
 const StyledToolbar = styled(Toolbar)(({ theme }) => ({
     display: 'flex',
@@ -25,7 +24,7 @@ const StyledToolbar = styled(Toolbar)(({ theme }) => ({
     padding: '8px 12px',
 }));
 
-export default function AppAppBar({ userDetails, handleUserSignOut }) {
+export default function AppAppBar({ userDetails, setLogoutDialogOpen }) {
 
     const theme = useTheme();
     const { pathname } = useLocation();
@@ -37,7 +36,7 @@ export default function AppAppBar({ userDetails, handleUserSignOut }) {
 
     const handleSignOut = () => {
         setAnchorEl(false)
-        handleUserSignOut();
+        setLogoutDialogOpen(true);
     }
 
 
@@ -59,7 +58,10 @@ export default function AppAppBar({ userDetails, handleUserSignOut }) {
                             <Typography variant='h3' sx={{ color: theme.palette.text.primary }}>J</Typography>
                             <Typography variant='h3' sx={{ color: theme.palette.primary.main }}>N</Typography>
                             <Typography variant='h3' sx={{ color: theme.palette.text.primary }}>otes</Typography>
-
+                            {/* <ButtonBase onClick={() => { pathname === '/home' ? navigate(0) : navigate('/home', { replace: true }) }} sx={{ border: 2, p: 0.5, borderRadius: '50%' }} > // app icon 
+                                <Typography variant='h3' sx={{ color: 'white' }}>J</Typography>
+                                <Typography variant='h3' sx={{ color: theme.palette.primary.main }}>N</Typography>
+                            </ButtonBase> */}
                         </ButtonBase>
                     </Box>
                     <Box
@@ -86,10 +88,11 @@ export default function AppAppBar({ userDetails, handleUserSignOut }) {
                                     open={dropdownOpen}
                                     onClose={() => setAnchorEl(false)}
                                 >
-
-                                    <MenuItem
+                                    <Typography align="left" sx={{ p: 1 }}>{userDetails.email}</Typography>
+                                    <Divider variant="middle" />
+                                    <MenuItem sx={{ m: 1 }}
                                         onClick={handleSignOut}>
-                                        <Typography align="left">
+                                        <Typography align="left" >
                                             {'Log Out'}
                                         </Typography>
                                     </MenuItem>
@@ -108,5 +111,6 @@ export default function AppAppBar({ userDetails, handleUserSignOut }) {
                 </StyledToolbar>
             </Container>
         </AppBar>
+
     );
 }
