@@ -13,8 +13,8 @@ import com.auth0.jwt.interfaces.DecodedJWT;
 @Service
 public class JWTUtils {
 
-    // 7 days expiration (milliseconds)
-    private static final long EXPIRATION_TIME = 1000L * 60 * 60 * 24 * 7;
+    // 14 days expiration (milliseconds)
+    private static final long EXPIRATION_TIME = 1000L * 60 * 60 * 24 * 14;
 
     private final String secretKey = "aiWt3wGg74oSC/py7nb6P00qu3i5CjgCml95f7fQguA=";
 

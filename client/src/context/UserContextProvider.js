@@ -102,7 +102,6 @@ function UsersProvider(props) {
         try {
             //setLoading(true)
             const response = await createNote(body);
-            console.log(response)
             //setUserNotes(response);
             //setLoading(false)
 
@@ -118,10 +117,9 @@ function UsersProvider(props) {
         try {
             //setLoading(true)
             const response = await updateNote(id, body);
-            console.log(response)
             //setUserNotes(response);
             //setLoading(false)
-
+            return response;
         } catch (error) {
             console.error(error);
             setLoading(false)

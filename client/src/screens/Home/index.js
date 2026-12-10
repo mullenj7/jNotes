@@ -1,5 +1,5 @@
 import React, { useEffect, useContext, useState } from 'react'
-import { Box, IconButton, TextField, Dialog, Drawer, Tooltip, Button } from '@mui/material'
+import { Box, IconButton, TextField, Dialog, Collapse, Tooltip, Button } from '@mui/material'
 import { styled, useTheme } from '@mui/material/styles';
 import ChevronLeftIcon from '@mui/icons-material/ChevronLeft';
 import ChevronRightIcon from '@mui/icons-material/ChevronRight';
@@ -142,7 +142,6 @@ const Home = () => {
                                 </IconButton>
                             </Tooltip>}
                     </Box>
-                    {/* <Collapse orientation='horizontal' in={drawerOpen} > */}
                     {drawerOpen &&
                         (
                             userNotes.length > 0 ?
@@ -150,9 +149,7 @@ const Home = () => {
                                     initialNoteValue={initialNoteValue} />
                                 : <Box></Box>
                         )
-
                     }
-                    {/* </Collapse> */}
 
                 </Box>
                 <Box sx={{ width: drawerOpen ? '80%' : '95%', display: 'flex', flexDirection: 'column', backgroundColor: theme.palette.background.paper }}>
@@ -161,7 +158,7 @@ const Home = () => {
                 </Box>
             </Box>
             <Dialog open={newNoteDialogOpen} onClose={() => { handleCloseDialog() }} fullWidth maxWidth='md' sx={{}}>
-                <Box sx={{ display: 'flex', flexDirection: 'column', flexGrow: 1, height: '70vh', justifyContent: 'flex-start',p:0.5 }}>
+                <Box sx={{ display: 'flex', flexDirection: 'column', flexGrow: 1, height: '70vh', justifyContent: 'flex-start', p: 0.5 }}>
                     <Note handleSave={handleCreateNote} selectedNote={newNoteState} setSelectedNote={setNewNoteState} initialNoteValue={initialNoteValue} isNewNote={true} enableSave={enableSave}
                         setEnableSave={setEnableSave} />
                 </Box>

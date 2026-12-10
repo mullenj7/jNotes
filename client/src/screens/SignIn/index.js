@@ -65,10 +65,10 @@ export default function SignIn(props) {
             return;
         }
         const data = new FormData(event.currentTarget);
-        console.log({
-            email: data.get('email'),
-            password: data.get('password'),
-        });
+        // console.log({
+        //     email: data.get('email'),
+        //     password: data.get('password'),
+        // });
         const response = await handleSignIn(data.get('email'), data.get('password'))
         if (response) {
             navigate('/home')
@@ -149,7 +149,7 @@ export default function SignIn(props) {
                                 error={passwordError}
                                 helperText={passwordErrorMessage}
                                 name="password"
-                                placeholder="••••••"
+                                placeholder="•••••••"
                                 type="password"
                                 id="password"
                                 autoComplete="current-password"

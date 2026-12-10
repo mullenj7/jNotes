@@ -22,7 +22,7 @@ export const getUserNotes = async () => {
         if (response.status === 200) {
 
             const parsedResponse = await response.json();
-            console.log(parsedResponse);
+            //console.log(parsedResponse);
             return parsedResponse.notes;
         }
         throw response;

@@ -19,7 +19,7 @@ export const signUp = async (body) => {
         if (response.status === 200) {
 
             const parsedResponse = await response.json();
-            console.log(parsedResponse)
+            //console.log(parsedResponse)
             return parsedResponse.user;
         }
 
@@ -49,7 +49,7 @@ export const signIn = async (email, password) => {
         );
 
         const parsedResponse = await response.json();
-        console.log(parsedResponse);
+        //console.log(parsedResponse);
         return parsedResponse
     } catch (err) {
         console.error(err);

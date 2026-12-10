@@ -25,7 +25,7 @@ const FullscreenNotePage = ({ notes, noteIndex, initialNoteValue, searchText, en
 
 
     return (
-        <Card sx={{ display: 'flex', flexDirection: 'column', justifyContent: 'flex-start', height: '95vh',}}>
+        <Card sx={{ display: 'flex', flexDirection: 'column', justifyContent: 'flex-start', height: '95vh', }}>
             <Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'center', }}>
                 <Box sx={{ display: 'flex', justifyContent: 'center', alignItems: 'center', pt: 4, pb: 6, flexGrow: 1, width: '45%' }}>
                     <TextField placeholder='Search...' size='small' fullWidth sx={{}} value={searchText} onChange={(event) => { setSearchText(event.target.value); }} slotProps={{
@@ -62,9 +62,9 @@ const FullscreenNotePage = ({ notes, noteIndex, initialNoteValue, searchText, en
                 {
                     notes && notes.length > 0 &&
                     //notes.filter((n) => { return !favouriteEnabled ? n : n.favourite })
-                        notes.sort((a, b) => !sortBy ? new Date(b.LastUpdated) - new Date(a.LastUpdated) : new Date(a.LastUpdated) - new Date(b.LastUpdated))
+                    notes.sort((a, b) => !sortBy ? new Date(b.LastUpdated) - new Date(a.LastUpdated) : new Date(a.LastUpdated) - new Date(b.LastUpdated))
                         .map((n, i) => {
-                            if (favouriteEnabled && !n.favourite){
+                            if (favouriteEnabled && !n.favourite) {
                                 return null
                             }
                             const index = !sortBy ? i : (notes.length - i) - 1
