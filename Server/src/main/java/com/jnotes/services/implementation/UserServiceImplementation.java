@@ -36,7 +36,7 @@ public class UserServiceImplementation implements UserServiceInterface {
     @Override
     public ResponseDTO createUser(User user) {
         ResponseDTO response = new ResponseDTO();
-        System.out.println("creating user " + user);
+        //System.out.println("creating user " + user);
         try {
             if (user.getRole() == null || user.getRole().isBlank()) {
                 user.setRole("USER");
@@ -89,7 +89,7 @@ public class UserServiceImplementation implements UserServiceInterface {
         ResponseDTO response = new ResponseDTO();
         try {
             List<User> userList = userRepository.findAll();
-            System.out.println("user list " + userList);
+            //System.out.println("user list " + userList);
             List<UserDTO> userDTOList = Utils.mapUserListEntityToUserListDTO(userList);
             response.setStatusCode(200);
             response.setMessage("success");

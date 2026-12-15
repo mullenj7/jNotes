@@ -75,7 +75,7 @@ function UsersProvider(props) {
 
         } catch (error) {
             console.error(error);
-
+            localStorage.clear()
             throw new Error(error);
         }
         return null;

@@ -24,7 +24,7 @@ public class JWTUtils {
     
     public String generateToken(UserDetails userDetails) {
         Algorithm algorithm = Algorithm.HMAC256(this.secretKey);
-        System.out.println("generating toiken");
+        //System.out.println("generating toiken");
         return JWT.create()
                 .withIssuer("auth0")
                 .withIssuedAt(new Date(System.currentTimeMillis()))
